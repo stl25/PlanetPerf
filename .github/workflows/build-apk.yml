@@ -32,13 +32,10 @@ jobs:
           distribution: temurin
           java-version: '21'
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
       - name: Install platform and build-tools
         run: |
-          yes | sdkmanager --licenses >/dev/null || true
-          sdkmanager "platforms;android-35" "build-tools;${BT_VERSION}"
+          SM=$(ls -d $ANDROID_HOME/cmdline-tools/*/bin/sdkmanager | head -1); yes | $SM --licenses >/dev/null || true
+          $SM "platforms;android-35" "build-tools;${BT_VERSION}"
 
       - name: Build APK
         run: bash build-ci.sh
