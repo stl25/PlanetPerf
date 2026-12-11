@@ -20,7 +20,7 @@ final class PatchEngine {
     static final String[] PKGS = {PKG, PKG_BILI, PKG_BILI_ALT, PKG_GLOBAL, PKG_GLOBAL_GG};
     static final String BASE = "/data/adb/PlanetPerf";
     private static String lastGamePkg;
-    static final int[] FPS = {30, 60, 90, 120, 144, 165, 185};
+    static final int[] FPS = {30, 45, 60, 90, 120, 144, 165, 185};
     static final int OFFSET_FPS = 0x19a2fd0;
 
     private PatchEngine() {}
