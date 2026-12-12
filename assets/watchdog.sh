@@ -54,7 +54,7 @@ patch_fps() {
     PP=$1
     FV=$2
     [ -z "$PP" ] && return
-    case "$FV" in 30|45|60|90|120|144|165|185) ;; *) return ;; esac
+    case "$FV" in 30|45|48|50|60|90|120|144|165|185) ;; *) return ;; esac
     UBASE=$(base_of "$PP")
     [ -z "$UBASE" ] && return
     V=$(read_fps_value "$PP")
@@ -62,6 +62,8 @@ patch_fps() {
     case "$FV" in
         30)  B='\x1e\x00\x00\x00' ;;
         45)  B='\x2d\x00\x00\x00' ;;
+        48)  B='\x30\x00\x00\x00' ;;
+        50)  B='\x32\x00\x00\x00' ;;
         60)  B='\x3c\x00\x00\x00' ;;
         90)  B='\x5a\x00\x00\x00' ;;
         120) B='\x78\x00\x00\x00' ;;
@@ -144,7 +146,7 @@ status() {
 
 once() {
     FV=${1:-$(cat "$BASE/fps.conf" 2>/dev/null)}
-    case "$FV" in 30|45|60|90|120|144|165|185) ;; *) echo "PATCH=mismatch"; exit 0 ;; esac
+    case "$FV" in 30|45|48|50|60|90|120|144|165|185) ;; *) echo "PATCH=mismatch"; exit 0 ;; esac
     set -- $(find_game)
     PP=${1:-}
     if [ -z "$PP" ]; then
@@ -182,7 +184,7 @@ while true; do
     PP=${1:-}
     if [ -n "$PP" ]; then
         FV=$(cat "$BASE/fps.conf" 2>/dev/null)
-        case "$FV" in 30|45|60|90|120|144|165|185) patch_fps "$PP" "$FV" ;; esac
+        case "$FV" in 30|45|48|50|60|90|120|144|165|185) patch_fps "$PP" "$FV" ;; esac
         patch_resolution "$PP"
     fi
     sleep 1

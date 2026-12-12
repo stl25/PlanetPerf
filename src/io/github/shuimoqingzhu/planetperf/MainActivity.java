@@ -66,6 +66,7 @@ public class MainActivity extends android.app.Activity {
     private static boolean licenseShown;
 
     private int selectedFps = 120;
+    private static final int FPS_COLUMNS = 5;
     private boolean busy;
     private boolean pendingMeasure;
     private boolean syncing;
@@ -217,8 +218,8 @@ public class MainActivity extends android.app.Activity {
         card.addView(sub);
 
         GridLayout grid = new GridLayout(this);
-        grid.setColumnCount(4);
-        grid.setRowCount(2);
+        grid.setColumnCount(FPS_COLUMNS);
+        grid.setRowCount((PatchEngine.FPS.length + FPS_COLUMNS - 1) / FPS_COLUMNS);
         grid.setPadding(0, Ui.dp(this, 12), 0, 0);
         fpsChips = new LinearLayout[PatchEngine.FPS.length];
         fpsNumbers = new TextView[PatchEngine.FPS.length];
@@ -257,8 +258,8 @@ public class MainActivity extends android.app.Activity {
         GridLayout.LayoutParams lp = new GridLayout.LayoutParams();
         lp.width = 0;
         lp.height = ViewGroup.LayoutParams.WRAP_CONTENT;
-        lp.columnSpec = GridLayout.spec(index % 4, 1f);
-        lp.rowSpec = GridLayout.spec(index / 4);
+        lp.columnSpec = GridLayout.spec(index % FPS_COLUMNS, 1f);
+        lp.rowSpec = GridLayout.spec(index / FPS_COLUMNS);
         int gap = Ui.dp(this, 4);
         lp.setMargins(gap, gap, gap, gap);
         grid.addView(chip, lp);
@@ -476,7 +477,7 @@ public class MainActivity extends android.app.Activity {
         TextView t = Ui.text(this,
                 "读取游戏进程里 libunity.so 的基址，直接修改帧率整数；守护进程每秒检查一次，"
                         + "游戏重启后会重新写入。不改 playerprefs，不用 chattr，也不会被游戏保存时覆盖。\n\n"
-                        + "帧率提供 30 / 45 / 60 / 90 / 120 / 144 / 165 / 185。"
+                        + "帧率提供 30 / 45 / 48 / 50 / 60 / 90 / 120 / 144 / 165 / 185。"
                         + "超过屏幕刷新率的目标可以写入，但实际显示可能受屏幕限制。",
                 14, Ui.ON_SURFACE_VARIANT, false);
         t.setPadding(0, Ui.dp(this, 8), 0, 0);
@@ -708,7 +709,7 @@ public class MainActivity extends android.app.Activity {
             tvDetail.setText("游戏未运行，目标 " + target + "，启动后自动应用");
         }
 
-        if (!syncedTarget && (s.target == 45 || s.target == 60 || s.target == 90 || s.target == 120)) {
+        if (!syncedTarget && (s.target == 45 || s.target == 48 || s.target == 50 || s.target == 60 || s.target == 90 || s.target == 120)) {
             selectedFps = s.target;
             syncedTarget = true;
             Prefs.setFps(this, selectedFps);
